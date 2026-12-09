@@ -3,17 +3,17 @@
   "version": "1.0.0",
   "main": "src/server.ts",
   "scripts": {
-    "build": "node initiate && tsc",
+    "build": "node initiate && node initiate && tsc",
     "generate": "node generateFolder.ts",
-    "dev": "node initiate && ts-node-dev --respawn --transpile-only src/server.ts",
+    "dev": "node initiate && node initiate && ts-node-dev --respawn --transpile-only src/server.ts",
     "lint:check": "eslint --ignore-path .eslintignore --ext .js,.ts .",
     "lint:fix": "eslint . --fix",
-    "start": "node initiate && tsc --watch",
+    "start": "node initiate && node initiate && tsc --watch",
     "prettier:check": "prettier --ignore-path .gitignore --write \"**/*.+(js|ts|json)\"",
     "prettier:fix": "prettier --write .",
     "lint-prettier": "npm run lint:check && npm run prettier:check",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start:prod": "node initiate && node ./dist/server.js"
+    "start:prod": "node initiate && node initiate && node ./dist/server.js"
   },
   "author": "MD Nazmul Hasan",
   "license": "ISC",
